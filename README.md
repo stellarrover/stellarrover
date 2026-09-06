@@ -4,6 +4,8 @@
 ![](https://readme-typing-svg.demolab.com?font=Kalam&size=20&pause=99999&color=2c2c2a&width=700&height=35&lines=Traveling+and+working+remotely&duration=1)
 ![](https://readme-typing-svg.demolab.com?font=Kalam&size=20&pause=99999&color=2c2c2a&width=700&height=35&lines=Most+of+my+work+lives+in+a+separate+work+account&duration=1)
 
+![Animated seed board](./assets/animated-seed-board.svg)
+
 [![My Skills](https://skillicons.dev/icons?i=py,ts,js,nodejs,deno,nestjs,react,angular,tailwind,graphql,postgres,mysql,mongodb,redis,cassandra,prisma,docker,kubernetes,nginx,aws,rabbitmq,grafana,vitest,bash,vim,vscode,git,postman&perline=14&theme=light)](https://skillicons.dev)
 
 ##
