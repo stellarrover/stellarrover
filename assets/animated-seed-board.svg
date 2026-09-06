@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg class="seed-board" viewBox="0 0 1500 600" role="img" aria-label="15 列 6 行的动态种子画板" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1500" height="600" shape-rendering="geometricPrecision"><style>
+<svg class="seed-board" viewBox="0 0 1500 600" role="img" aria-label="15 列 6 行的动态种子画板" focusable="false" xmlns="http://www.w3.org/2000/svg" width="779.25" height="311.7" shape-rendering="geometricPrecision"><style>
     .seed-preview__canvas { fill: #edf5f4; }
     .seed-preview--embedded { overflow: hidden; }
     .seed-preview__stroke, .seed-preview__grid-line { stroke-width: 1.8; }
