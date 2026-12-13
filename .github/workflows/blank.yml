@@ -16,31 +16,35 @@ on:
 jobs:
   update-location:
     runs-on: ubuntu-latest
+    env:
+      CITY: ${{ inputs.city }}
+      EMOJI: ${{ inputs.emoji }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Update location in README
         run: |
           python3 << 'PYEOF'
-          import urllib.parse, re
+          import os
+          import re
+          from html import escape
+          from pathlib import Path
 
-          city = "${{ github.event.inputs.city }}"
-          emoji = "${{ github.event.inputs.emoji }}"
-          encoded = urllib.parse.quote(f"{emoji} {city}")
+          city = os.environ["CITY"].strip()
+          emoji = os.environ["EMOJI"].strip() or "📍"
+          if not city or len(f"{emoji} {city}".splitlines()) != 1:
+              raise SystemExit("Enter a city and emoji on a single line")
 
-          with open("README.md", "r") as f:
-              content = f.read()
-
-          # Match the location line specifically - it's the last typing-svg line inside <sub>
-          content = re.sub(
-              r'(<sub>.*?lines=)([^&\)"\s]+)',
-              rf'\g<1>{encoded}',
-              content,
-              flags=re.DOTALL
+          readme = Path("README.md")
+          location = escape(f"{emoji} {city}", quote=False)
+          content, count = re.subn(
+              r"<!-- location -->.*?<!-- /location -->",
+              lambda _: f"<!-- location -->{location}<!-- /location -->",
+              readme.read_text(),
           )
-
-          with open("README.md", "w") as f:
-              f.write(content)
+          if count != 1:
+              raise SystemExit("Expected exactly one location in README.md")
+          readme.write_text(content)
           PYEOF
 
       - name: Commit and push
@@ -48,5 +52,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --staged --quiet || git commit -m "chore: update location to ${{ github.event.inputs.city }}"
+          git diff --staged --quiet || git commit -m "chore: update location to $CITY"
           git push
